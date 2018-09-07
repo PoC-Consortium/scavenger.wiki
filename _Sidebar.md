@@ -1,15 +1,15 @@
-[Introduction](https://github.com/PoC-Consortium/Scavenger/wiki/User-Guide#1-introduction)
+[Introduction](https://github.com/PoC-Consortium/Scavenger/wiki/Home#1-introduction)
 
-[Requirements](https://github.com/PoC-Consortium/Scavenger/wiki/User-Guide#2-requirements)
+[Requirements](https://github.com/PoC-Consortium/Scavenger/wiki/Home#2-requirements)
 
-[Prerequisites](https://github.com/PoC-Consortium/Scavenger/wiki/User-Guide#3-prerequisites)
+[Prerequisites](https://github.com/PoC-Consortium/Scavenger/wiki/Home#3-prerequisites)
 
-[Installation](https://github.com/PoC-Consortium/Scavenger/wiki/User-Guide#4-installation)
+[Installation](https://github.com/PoC-Consortium/Scavenger/wiki/Home#4-installation)
 
-[Configuration](https://github.com/PoC-Consortium/Scavenger/wiki/User-Guide#5-configuration)
+[Configuration](https://github.com/PoC-Consortium/Scavenger/wiki/Home#5-configuration)
 
-[Mining](https://github.com/PoC-Consortium/Scavenger/wiki/User-Guide#6-mining)
+[Mining](https://github.com/PoC-Consortium/Scavenger/wiki/Home#6-mining)
 
-[Troubleshooting](https://github.com/PoC-Consortium/Scavenger/wiki/User-Guide#7-troubleshooting)
+[Troubleshooting](https://github.com/PoC-Consortium/Scavenger/wiki/Home#7-troubleshooting)
 
-[Advanced](https://github.com/PoC-Consortium/Scavenger/wiki/User-Guide#8-advanced)
+[Advanced](https://github.com/PoC-Consortium/Scavenger/wiki/Home#8-advanced)
