@@ -1,5 +1,11 @@
-### Scavenger - PoCC's Reference Burst Miner User Guide 
+>>img src="https://i.imgur.com/MKlY9Oy.png" width="80" align="right">
+ 
+# Scavenger - PoCC's Reference Burst Miner User Guide
+
+<br><br><br>
+
 ***
+
 ## 1. Introduction
 The Scavenger is the reference [Burstcoin](https://www.burst-coin.org/) (or Burst) cross-platform mining software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors) (herein after referred to as "PoCC"), created to further improve and optimize Burst mining.
 
@@ -394,3 +400,4 @@ To test the compiled application using the data provided in "test_data" folder, 
 `cargo test`
 
 Binaries are located in target/debug or target/release depending on optimization.
+***
