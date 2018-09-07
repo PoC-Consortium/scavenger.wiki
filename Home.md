@@ -1,6 +1,6 @@
->>img src="https://i.imgur.com/MKlY9Oy.png" width="80" align="right">
+<img src="https://i.imgur.com/MKlY9Oy.png" width="80" align="right">
  
-# Scavenger - PoCC's Reference Burst Miner User Guide
+### Scavenger - PoCC's Reference Burst Miner User Guide
 
 <br><br><br>
 
