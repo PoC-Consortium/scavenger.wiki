@@ -77,12 +77,12 @@ Passphrase and account numeric ID setting is mandatory for solo mining. As menti
 
 `account_id_to_secret_phrase:        60282355196851764065: 'glad suffer red during single bear shut slam hill death papi although'           # define accounts and passphrases for solo mining'`
 
-As of Scavenger version 1.2, multi-account mining is supported, so in case the user wishes to solo mine to several different accounts, they should provide the account_id_to_secret_phrase parameter in the format shown above for each of the accounts used to create plot files that will be used.
+As of Scavenger version 1.2, multi-account mining is supported, so in case the user wishes to solo mine to several accounts, they should provide the account_id_to_secret_phrase parameter in the format shown above for each of the accounts used to create plot files that will be used.
 
 ### Passphrase And Account ID Settings For Pool Mining
 Pool mining doesn't require account ID and passphrase settings, so the entire line can be deleted from the configuration file or marked as a comment by placing a hash sign (#) at the beginning of the line. 
 This is due to the capability of the miner to read the numeric account ID from plot files.
-Same as in case of solo mining, mining can be done to multiple accounts, by using plot files plotted with different account ID. In case of, e.g. a multi-account pool-mining operation is being configured,the relevant accounts will be read from plot files configured in the next step.
+Same as in case of solo mining, mining can be done to multiple accounts, by using plot files plotted with different account ID. In case of, e.g. a multi-account pool-mining operation is being configured, the relevant accounts will be read from plot files configured in the next step.
 
 
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
@@ -134,7 +134,7 @@ _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Refer
 
 ### Mining Settings
 
-The following group of settings affect the resources used for performing the mining related operations and calculations:
+The following group of settings affects the resources used for performing the mining related operations and calculations:
 
 * **HDD Reading Settings**
 
@@ -358,7 +358,7 @@ A number of common errors will be described in this chapter, with instructions h
 
 1. "Error getting mining info" usually implies to problems with internet connection or unavailability of the pool/wallet. In most cases, this error will appear in the console and then the miner will proceed its operation, which implies there was a short interval of unavailability. In case the miner console shows this error repeatedly, without proceeding with operations, check the internet connection, the ISP's connection to the internet (traceroute) or the site of the configured  pool (or alternatively, the availability of the wallet for solo miners).
 
-2. "Account's reward recipient doesn't match the pool's" points to wrongly configured pool/wallet information (users should make sure the information in the configuration file is correct by checking the pool site, including the port number) or the reward recipient transaction has not yet been completed. Note that after the reward recipient assignment transaction has been issued, it takes 4 block for it to take effect.
+2. "Account's reward recipient doesn't match the pool's" points to wrongly configured pool/wallet information (users should make sure the information in the configuration file is correct by checking the pool site, including the port number) or the reward recipient transaction has not yet been completed. Note that after the reward recipient assignment transaction has been issued, it takes 4 blocks for it to take effect.
 
 3. "Submitted on wrong height" indicates that the deadline was submitted too late - the block the deadline was for has already been forged and announced on the network, which has moved to the next block. This may occur with "quick" blocks, or when deadlines are submitted via internet connection with high latency. Additionally, it happens when the mining information request is not sent to the wallet often enough, so users might want to set the value to a lower one.
 
@@ -378,7 +378,7 @@ _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Refer
 
 ## 8. Compiling
 
-Users who prefer to compile the application from its source code, can do so by downloading the source code from [the PoCC Scavenger release page](https://github.com/PoC-Consortium/scavenger/releases). In order to compile the code, the latest version of Rust is required.To download and install Rust, visit [the Rust Programming Language page](https://www.rust-lang.org/en-US/) and follow instructions provided on it.
+Users who prefer to compile the application from its source code, can do so by downloading the source code from [the PoCC Scavenger release page](https://github.com/PoC-Consortium/scavenger/releases). In order to compile the code, the latest version of Rust is required. To download and install Rust, visit [the Rust Programming Language page](https://www.rust-lang.org/en-US/) and follow instructions provided on it.
 After setting up the environment, proceed by executing the following commands in Rust (note that OpenCL support is optional, and in case the user wishes to run or build with OpenCL support the "--featuers opencl: should be appended to commands):
 
 `# build debug und run directly`
