@@ -42,7 +42,7 @@ _[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 In order to mine Burst, users have to have an active Burst account and stored plot files. Additionally, the reward recipient has to be set prior to start of Burst mining, regardless of whether the user will mine in a pool or solo mine. As it is outside the scope of this document to provide further details on necessary steps that precede mining, users are advised to familiarize themselves with the concept of Burst mining and preparation steps through the [mining section of the Burst Wiki](https://burstwiki.org/wiki/Main_Page).
 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 
 ## 4. Installation
@@ -65,7 +65,7 @@ Users should note that the executable file and the configuration have to be stor
 After the archive has been unzipped, the installation is complete.
 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 
 ## 5. Configuration
@@ -87,7 +87,7 @@ This is due to the capability of the miner to read the numeric account ID from p
 Same as in case of solo mining, mining can be done to multiple accounts, by using plot files plotted with different account ID. In case of, e.g. a multi-account pool-mining operation is being configured, the relevant accounts will be read from plot files configured in the next step.
 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 
 
@@ -115,7 +115,7 @@ Paths to plot files are provided in system-native format:
 The miner will use all plot files within configured folder(s). Note that in case plot files are stored on more than one physical or logical drives or folders, each of the locations is to be listed with a leading hyphen, as in the example.
 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 
 ### Pool Or Wallet URL Setting
@@ -130,7 +130,7 @@ This address is the source from which the mining information is read and to whic
 **Note that multi-pool mining is NOT supported, so only one pool address should be provided.**
 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 
 
@@ -238,7 +238,7 @@ The setting instructs the miner for how long to wait for responses from the pool
 `send_proxy_details: false             # default false`
 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 
 
@@ -278,7 +278,7 @@ As mining is a process that, once started, tends to last for long periods of tim
 The first line refers to the number of log files that will be kept in the "log" folder while the maximum size setting controls the size of log files. The above example will keep 10 files of 20 MiB. Once the tenth file reaches the configured size, the first log file will be overwritten.
 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 ### Performance Analysis And Benchmark Settings
 
@@ -345,7 +345,7 @@ After the configuration has been set, the users have to save the config.yaml fil
 
 Since it is possible to make errors by accidentally adding/deleting characters during the editing of the config file, leading to corrupt yaml syntax, users can check the config file for syntax error using e.g. [online YAML syntax error checkers](http://www.yamllint.com/). 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 
 ## 6. Mining
@@ -363,7 +363,7 @@ Reading times can be optimized by adjusting settings described in "Mining Settin
 The miner then waits for the new round to start, by requesting mining information in intervals set in the config.yaml file.
 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 
 
@@ -416,3 +416,5 @@ To test the compiled application using the data provided in "test_data" folder, 
 
 Binaries are located in target/debug or target/release depending on optimization.
 ***
+
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
