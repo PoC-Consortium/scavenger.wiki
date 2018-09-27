@@ -388,7 +388,7 @@ In case users observe errors or encounter other problems or bugs/unexpected beha
  If the observed problem is proven or suspected to be a bug, issue reports can be submitted to [the Scavenger GitHub repository issues page](https://github.com/PoC-Consortium/scavenger/issues).
 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 
 ## 8. Compiling
@@ -417,4 +417,4 @@ To test the compiled application using the data provided in "test_data" folder, 
 Binaries are located in target/debug or target/release depending on optimization.
 ***
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
