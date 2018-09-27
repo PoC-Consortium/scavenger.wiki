@@ -9,6 +9,8 @@
 ## 1. Introduction
 The Scavenger is the reference [Burstcoin](https://www.burst-coin.org/) (or Burst) cross-platform mining software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors) (herein after referred to as "PoCC"), created to further improve and optimize Burst mining.
 
+This document accommodates Scavenger version 1.4, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
+
 Distinctive features of the Scavenger are:
 
 * Multi-account solo and pool mining support
@@ -23,8 +25,6 @@ Distinctive features of the Scavenger are:
 * Overlapping plot files indication
 * HTTPS support
 
-
-This document accommodates Scavenger version 1.2, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
 
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
 
@@ -49,10 +49,12 @@ _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Refer
 
 Scavenger is available for download at the [dedicated Scavenger page of the PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/scavenger/releases). The page offers two compiled versions of the application:
 
-* scavenger-1.2.0-x86_64-pc-windows-msvc-cpu-gpu.zip - for Windows systems with CPU+GPU support
-* scavenger-1.2.0-x86_64-pc-windows-msvc-cpu-only.zip - for Windows systems with CPU support
-* scavenger-1.2.0-x86_64-unknown-linux-musl-cpu-gpu.tar.gz - for Linux systems with CPU+GPU support
-* scavenger-1.2.0-x86_64-mac-os-cpu-gpu.zip- for MacOS systems with CPU+GPU support
+* scavenger-1.4.0-x86_64-apple-darwin-cpu-gpu.tar.gz - for Mac OS systems with CPU+GPU support
+* scavenger-1.4.0-x86_64-apple-darwin-cpu-only.tar.gz - for Mac OS systems with CPU support
+* scavenger-1.4.0-x86_64-pc-windows-msvc-cpu-gpu.zip - for Windows systems with CPU+GPU support
+* scavenger-1.4.0-x86_64-pc-windows-msvc-cpu-only.zip - for Windows systems with CPU support
+* scavenger-1.4.0-x86_64-unknown-linux-musl-cpu-gpu.tar.gz - for Linux systems with CPU+GPU support
+* scavenger-1.4.0-x86_64-unknown-linux-musl-cpu-only.tar.gz - for Linux systems with CPU support
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 8 of this user guide.
 
@@ -69,7 +71,7 @@ _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Refer
 ## 5. Configuration
 
 Before starting to mine Burst, the configuration file has to be edited.
-The Scavenger configuration file is given in YAML format, which can be edited with any text processor (such as Notepad or Notepad++). 
+The Scavenger configuration file is given in YAML format, a human-readable data serialization language (for more information about YAML, refer to [this article](https://en.wikipedia.org/wiki/YAML)). It can be edited with any text processor (such as Notepad or Notepad++). 
 The contents of the config.yaml file before configuration:
 ### Passphrase And Account ID Settings For Solo Mining
 
@@ -232,6 +234,10 @@ The setting instructs the miner for how long to wait for responses from the pool
 `timeout: 5000                         # default 5000ms`
 
 
+* **Enable/disable sending proxy details**
+`send_proxy_details: false             # default false`
+
+
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
 
 
@@ -296,6 +302,15 @@ When the default "disabled" is changed to "I/O" the Scavenger will display the m
 If the value is set to "XPU" the maximum hashing speed will be shown.
 
 `benchmark_only: 'disabled'            # default disabled, options (disabled, I/O, XPU)`
+
+For optimal performance in cases where both CPU and GPU mining is enabled, users are strongly advised to first run a benchmark and set the productive configuration based on results of it.
+One of the ways to complete the benchmark is:
+- optimizing CPU by setting the hdd_reader parameter to the number of hard drives with plot files,
+- proceed by setting the cpu_worker_thread_count value between the number of cores and hdd_reader and observe the performance depending on the settings,
+- optimize GPU (in GPU only scenario) by setting the value of gpu_worker_thread_count to values between 1 and hdd_reader,
+- experiment with gpu_nonces_per_cache and cpu_nonces_per_cache depending on available resources,
+- combine the CPU and GPU results in order to find the configuration for optimal performance.
+
 
 ### Log Patterns
 
