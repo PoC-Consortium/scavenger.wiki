@@ -26,7 +26,7 @@ Distinctive features of the Scavenger are:
 * HTTPS support
 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 
 ## 2. Requirements
@@ -34,7 +34,7 @@ _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Refer
 Scavenger can run and has been tested on 64-bit operating systems: Windows, Linux, Unix, MacOS.
 
 
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+_[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 
 ## 3. Prerequisites
