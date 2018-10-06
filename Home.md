@@ -9,13 +9,14 @@
 ## 1. Introduction
 The Scavenger is the reference [Burstcoin](https://www.burst-coin.org/) (or Burst) cross-platform mining software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors) (herein after referred to as "PoCC"), created to further improve and optimize Burst mining.
 
-This document accommodates Scavenger version 1.4, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
+This document accommodates Scavenger version 1.6, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
 
 Distinctive features of the Scavenger are:
 
 * Multi-account solo and pool mining support
 * Direct IO usage which bypasses the OS caching layer
-* Support for AVX512F,AVX2, AVX and SSE 
+* Support for AVX512F,AVX2, AVX and SSE
+* x86 32bit & 64bit, arm, aarch64
 * "HDD wake up" feature which prevents HDDs from entering "Sleep" mode
 * Support for GPU mining (as of version 1.2)
 * GPU DMA memory transfers support
@@ -49,12 +50,14 @@ _[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 Scavenger is available for download at the [dedicated Scavenger page of the PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/scavenger/releases). The page offers two compiled versions of the application:
 
-* scavenger-1.4.0-x86_64-apple-darwin-cpu-gpu.tar.gz - for Mac OS systems with CPU+GPU support
-* scavenger-1.4.0-x86_64-apple-darwin-cpu-only.tar.gz - for Mac OS systems with CPU support
-* scavenger-1.4.0-x86_64-pc-windows-msvc-cpu-gpu.zip - for Windows systems with CPU+GPU support
-* scavenger-1.4.0-x86_64-pc-windows-msvc-cpu-only.zip - for Windows systems with CPU support
-* scavenger-1.4.0-x86_64-unknown-linux-musl-cpu-gpu.tar.gz - for Linux systems with CPU+GPU support
-* scavenger-1.4.0-x86_64-unknown-linux-musl-cpu-only.tar.gz - for Linux systems with CPU support
+* scavenger-1.6.0-x86_64-apple-darwin-cpu-gpu.tar.gz - for Mac OS systems with CPU+GPU support
+* scavenger-1.6.0-x86_64-apple-darwin-cpu-only.tar.gz - for Mac OS systems with CPU support
+* scavenger-1.6.0-x86_64-pc-windows-msvc-cpu-gpu.zip - for Windows systems with CPU+GPU support
+* scavenger-1.6.0-x86_64-pc-windows-msvc-cpu-only.zip - for Windows systems with CPU support
+* scavenger-1.6.0-x86_64-unknown-linux-gnu-cpu-gpu.tar.gz - for Linux systems with CPU+GPU support
+* scavenger-1.6.0-x86_64-unknown-linux-gnu-cpu-only.tar.gz - for Linux systems with CPU support
+* scavenger-1.6.0-armv7-unknown-linux-gnueabihf-cpu-only.zip - for Raspberry Pi 2,3
+* scavenger-1.6.0-aarch64-unknown-linux-android-cpu-only.zip - for modern Android phones
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 8 of this user guide.
 
@@ -398,21 +401,21 @@ After setting up the environment, proceed by executing the following commands in
 
 `# build debug und run directly`
 
-`cargo run`
+`e.g. cargo run --features=simd    #for a cpu version with SIMD support`
 
 `# build debug (unoptimized)`
 
-`cargo build`
+`e.g cargo build --features=neon   #for a arm cpu version with NEON support`
 
 `# build release (optimized)`
 
-`cargo build --release`
+`e.g. cargo build --release --features=opencl,simd    #for a cpu/gpu version`
 
 To test the compiled application using the data provided in "test_data" folder, execute:
 
 `# test`
 
-`cargo test`
+`cargo test  [--features={opencl,simd,neon}]`
 
 Binaries are located in target/debug or target/release depending on optimization.
 ***
