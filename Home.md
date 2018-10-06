@@ -296,6 +296,8 @@ The show progress, when enabled (default) will show the progress and speed of pr
 
 As shown in the screenshot, users can see the amount of data that has been read and that is to be read, the percentage, the average reading speed from the start of the round and the estimated time until the reading will be completed.
 
+**Note that the visualization shown in the progress bar doesn't show the full physical size of plot files, but the size that is actually read in a round: Total Size [TiB] = Size scanned per round [GiB] * 4**
+
 The drive stats option will show the speed of reading disks. To enable it, change the value of the parameter to "true".
 
 
