@@ -50,14 +50,15 @@ _[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 Scavenger is available for download at the [dedicated Scavenger page of the PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/scavenger/releases). The page offers two compiled versions of the application:
 
-* scavenger-1.6.0-x86_64-apple-darwin-cpu-gpu.tar.gz - for Mac OS systems with CPU+GPU support
-* scavenger-1.6.0-x86_64-apple-darwin-cpu-only.tar.gz - for Mac OS systems with CPU support
-* scavenger-1.6.0-x86_64-pc-windows-msvc-cpu-gpu.zip - for Windows systems with CPU+GPU support
-* scavenger-1.6.0-x86_64-pc-windows-msvc-cpu-only.zip - for Windows systems with CPU support
-* scavenger-1.6.0-x86_64-unknown-linux-gnu-cpu-gpu.tar.gz - for Linux systems with CPU+GPU support
-* scavenger-1.6.0-x86_64-unknown-linux-gnu-cpu-only.tar.gz - for Linux systems with CPU support
+* scavenger-1.6.2-x86_64-apple-darwin-cpu-gpu.tar.gz - for Mac OS systems with CPU+GPU support
+* scavenger-1.6.2-x86_64-apple-darwin-cpu-only.tar.gz - for Mac OS systems with CPU support
+* scavenger-1.6.2-x86_64-pc-windows-msvc-cpu-gpu.zip - for Windows systems with CPU+GPU support
+* scavenger-1.6.2-x86_64-pc-windows-msvc-cpu-only.zip - for Windows systems with CPU support
+* scavenger-1.6.2-x86_64-unknown-linux-gnu-cpu-gpu.tar.gz - for Linux systems with CPU+GPU support
+* scavenger-1.6.2-x86_64-unknown-linux-gnu-cpu-only.tar.gz - for Linux systems with CPU support
 * scavenger-1.6.0-arm-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 1
 * scavenger-1.6.0-armv7-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 2,3
+* scavenger-1.6.2-armv7-unknown-linux-gnueabihf-cpu-gpu.tar.gz - e.g. for Odroid XU4
 * scavenger-1.6.0-aarch64-unknown-linux-android-cpu-only.tar.gz - for modern Android phones
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 8 of this user guide.
