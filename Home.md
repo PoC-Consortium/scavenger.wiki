@@ -59,7 +59,7 @@ Scavenger is available for download at the [dedicated Scavenger page of the PoC-
 * scavenger-1.6.0-arm-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 1
 * scavenger-1.6.6-armv7-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 2,3
 * scavenger-1.6.6-armv7-unknown-linux-gnueabihf-cpu-gpu.tar.gz - e.g. for Odroid XU4
-* scavenger-1.6.0-aarch64-unknown-linux-android-cpu-only.tar.gz - for modern Android phones
+* scavenger-1.6.6-aarch64-unknown-linux-android-cpu-only.tar.gz - for modern Android phones
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 8 of this user guide.
 
