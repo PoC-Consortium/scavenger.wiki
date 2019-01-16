@@ -9,7 +9,7 @@
 ## 1. Introduction
 The Scavenger is the reference [Burstcoin](https://www.burst-coin.org/) (or Burst) cross-platform mining software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors) (herein after referred to as "PoCC"), created to further improve and optimize Burst mining.
 
-This document accommodates Scavenger version 1.6.x, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
+This document accommodates Scavenger version 1.7.x, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
 
 Distinctive features of the Scavenger are:
 
@@ -19,7 +19,7 @@ Distinctive features of the Scavenger are:
 * x86 32bit & 64bit, arm, aarch64
 * "HDD wake up" feature which prevents HDDs from entering "Sleep" mode
 * Support for GPU mining (as of version 1.2)
-* GPU DMA memory transfers support
+* GPU DMA memory transfers support (async)
 * Support for parallel CPU and GPU mining (multi-GPU support is not available)
 * Usability improvements (reading and processing speed indicators)
 * System benchmark
@@ -52,14 +52,14 @@ Scavenger is available for download at the [dedicated Scavenger page of the PoC-
 
 * scavenger-1.6.6-x86_64-apple-darwin-cpu-gpu.tar.gz - for Mac OS systems with CPU+GPU support
 * scavenger-1.6.6-x86_64-apple-darwin-cpu-only.tar.gz - for Mac OS systems with CPU support
-* scavenger-1.6.6-x86_64-pc-windows-msvc-cpu-gpu.zip - for Windows systems with CPU+GPU support
-* scavenger-1.6.6-x86_64-pc-windows-msvc-cpu-only.zip - for Windows systems with CPU support
-* scavenger-1.6.6-x86_64-unknown-linux-gnu-cpu-gpu.tar.gz - for Linux systems with CPU+GPU support
-* scavenger-1.6.6-x86_64-unknown-linux-gnu-cpu-only.tar.gz - for Linux systems with CPU support
-* scavenger-1.6.0-arm-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 1
-* scavenger-1.6.6-armv7-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 2,3
-* scavenger-1.6.6-armv7-unknown-linux-gnueabihf-cpu-gpu.tar.gz - e.g. for Odroid XU4
-* scavenger-1.6.6-aarch64-unknown-linux-android-cpu-only.tar.gz - for modern Android phones
+* scavenger-1.7.0-x86_64-pc-windows-msvc-cpu-gpu.zip - for Windows systems with CPU+GPU support
+* scavenger-1.7.0-x86_64-pc-windows-msvc-cpu-only.zip - for Windows systems with CPU support
+* scavenger-1.7.0-x86_64-unknown-linux-gnu-cpu-gpu.tar.gz - for Linux systems with CPU+GPU support
+* scavenger-1.7.0-x86_64-unknown-linux-gnu-cpu-only.tar.gz - for Linux systems with CPU support
+* scavenger-1.7.0-arm-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 1
+* scavenger-1.7.0-armv7-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 2,3
+* scavenger-1.7.0-armv7-unknown-linux-gnueabihf-cpu-gpu.tar.gz - e.g. for Odroid XU4
+* scavenger-1.7.0-aarch64-unknown-linux-android-cpu-only.tar.gz - for modern Android phones
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 8 of this user guide.
 
@@ -165,12 +165,15 @@ If the HDD wake-up script should not be executed, insert 0.
 
 * **CPU Usage Settings**
 
-Number of CPU threads to use for calculating deadlines:
+Number of active CPU threads for hashing operations:
 
-`cpu_worker_thread_count: 4            # default 4 (0=GPU only)`
+`cpu_threads: 0                        # default 0 (=auto: number of logical cpu cores)`
 
-As shown above, the default setting is 4. In case only GPU is to be used for deadlines calculation, the number of CPU threads used for calculation should be set to 0.
+Number of CPU workers to use for calculating deadlines:
 
+`cpu_worker_task_count: 4            # default 4 (0=GPU only)`
+
+As shown above, the default setting is 4. In case only GPU is to be used for deadlines calculation, the number of CPU task used for calculation should be set to 0. For optimal performance match the sum of all worker tasks (CPU + GPU) to the number of hard disks. 
 To set the amount of RAM used for nonce caching, use the following configuration file line, which refers to number of nonces to be read at once for processing. 
 
 `cpu_nonces_per_cache: 65536           # default 65536`
@@ -188,21 +191,26 @@ The default setting is "false".
 With the introduction of GPU support for deadline calculation, a new set of configuration parameters has been added to the Scavenger config file. 
 **Before enabling GPU mining, ensure that the latest available GPU drivers are installed on the system.**
 
-To list GPUs available on the system, users can run Scavenger with CLI option -o, and the Scavenger will display available GPU platforms and devices. An example is shown in the image below:
+To list GPUs available on the system, users can run Scavenger with CLI option -o, and the Scavenger will display available GPU platforms and devices. It will also hint the ideal multiplier for the gpu_nonces_per_cache setting. An example is shown in the image below:
 
 ![Available GPUs displayed](https://i.imgur.com/NRymQ8b.png)
 
 In order to use the GPU, the following settings have to be provided to the configuration file:
 
+Number of GPU threads to use:
+
+`gpu_threads: 0                        # default 0 (=GPU off)`
+
+Lower performs better, for integrated GPUs try 1, for dedicated GPUs 1-4.
 GPU platform and device are self-explanatory and can be obtained as described above.
 
 `gpu_platform: 0                       # default 0`
 
 `gpu_device: 0                         # default 0`
 
-The GPU worker thread count refers to the number of threads used for GPU processing. In case no GPU is available on the system or it shouldn't be used, users should leave the default setting of 0.
+The GPU worker task count refers to the number of threads used for GPU processing. In case no GPU is available on the system or it shouldn't be used, users should leave the default setting of 0.
 
-`gpu_worker_thread_count: 0            # default 0 (0=CPU only)`
+`gpu_worker_task_count: 0            # default 0 (0=CPU only)`
 
 GPU nonces per cache setting can improve the miner performance on some systems. It is practically impossible to give a general recommendation about this setting, as the performance depends on CPU settings and the overall system capability.
 
@@ -212,8 +220,11 @@ Users can change this setting and observe how it will affect the performance, an
 
 `gpu_mem_mapping: false                # default false`
 
-The option shown above enable memory mapping. Enabling this option can result in ZeroCopyBuffers for CPU integrated GPUs, while on some GPUs it will speed up the data transfer. Users are advised to test the option and estimate the effects on their system.
+The option shown above enable memory mapping. Enabling this option can result in ZeroCopyBuffers for CPU integrated GPUs, while on some GPUs it will speed up the data transfer. This feature should be disabled for dedicated GPUs.
 
+`gpu_async: false                      # default false`
+
+The option shown above enable asynchronous data transfer and hashing. Enabling this option can improve performance for dedicated GPUs. This feature should be disabled for integrated GPUs.
 
 
 * **Deadline setting**
