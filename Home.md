@@ -9,7 +9,7 @@
 ## 1. Introduction
 The Scavenger is the reference [Burstcoin](https://www.burst-coin.org/) (or Burst) cross-platform mining software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors) (herein after referred to as "PoCC"), created to further improve and optimize Burst mining.
 
-This document accommodates Scavenger version 1.7.x, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
+This document accommodates Scavenger version 1.7+, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
 
 Distinctive features of the Scavenger are:
 
@@ -48,18 +48,18 @@ _[To Contents](https://github.com/PoC-Consortium/Scavenger/wiki)_
 
 ## 4. Installation
 
-Scavenger is available for download at the [dedicated Scavenger page of the PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/scavenger/releases). The page offers two compiled versions of the application:
+Scavenger is available for download at the [dedicated Scavenger page of the PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/scavenger/releases). The page offers several compiled versions of the application. Some compiles are discontinued or might not be available.
 
-* scavenger-1.6.6-x86_64-apple-darwin-cpu-gpu.tar.gz - for Mac OS systems with CPU+GPU support
-* scavenger-1.6.6-x86_64-apple-darwin-cpu-only.tar.gz - for Mac OS systems with CPU support
-* scavenger-1.7.0-x86_64-pc-windows-msvc-cpu-gpu.zip - for Windows systems with CPU+GPU support
-* scavenger-1.7.0-x86_64-pc-windows-msvc-cpu-only.zip - for Windows systems with CPU support
-* scavenger-1.7.0-x86_64-unknown-linux-gnu-cpu-gpu.tar.gz - for Linux systems with CPU+GPU support
-* scavenger-1.7.0-x86_64-unknown-linux-gnu-cpu-only.tar.gz - for Linux systems with CPU support
-* scavenger-1.7.0-arm-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 1
-* scavenger-1.7.0-armv7-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 2,3
-* scavenger-1.7.0-armv7-unknown-linux-gnueabihf-cpu-gpu.tar.gz - e.g. for Odroid XU4
-* scavenger-1.7.0-aarch64-unknown-linux-android-cpu-only.tar.gz - for modern Android phones
+* scavenger-x.y.z-x86_64-apple-darwin-cpu-gpu.tar.gz - for Mac OS systems with CPU+GPU support
+* scavenger-x.y.z-x86_64-apple-darwin-cpu-only.tar.gz - for Mac OS systems with CPU support
+* scavenger-x.y.z-x86_64-pc-windows-msvc-cpu-gpu.zip - for Windows systems with CPU+GPU support
+* scavenger-x.y.z-x86_64-pc-windows-msvc-cpu-only.zip - for Windows systems with CPU support
+* scavenger-x.y.z-x86_64-unknown-linux-gnu-cpu-gpu.tar.gz - for Linux systems with CPU+GPU support
+* scavenger-x.y.z-x86_64-unknown-linux-gnu-cpu-only.tar.gz - for Linux systems with CPU support
+* scavenger-x.y.z-arm-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 1 (32bit)
+* scavenger-x.y.z-armv7-unknown-linux-gnueabihf-cpu-only.tar.gz - e.g. for Raspberry Pi 2,3,4 (32bit)
+* scavenger-x.y.z-armv7-unknown-linux-gnueabihf-cpu-gpu.tar.gz - e.g. for Odroid XU4 (32bit)
+* scavenger-x.y.z-aarch64-unknown-linux-android-cpu-only.tar.gz - e.g. for modern Android phones, Pi 4 (64bit)
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 8 of this user guide.
 
